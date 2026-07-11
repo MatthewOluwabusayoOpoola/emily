@@ -3,12 +3,30 @@
     <div class="meet__inner">
       <div class="meet__images" v-reveal>
         <div class="meet__img-large">
-          <img v-if="portraitImage" :src="portraitImage" :alt="name + ' portrait'" loading="lazy" />
-          <div v-else class="meet__img-placeholder meet__img-placeholder--large" aria-hidden="true"></div>
+          <img
+            v-if="portraitImage"
+            :src="portraitImage"
+            :alt="name + ' portrait'"
+            loading="lazy"
+          />
+          <div
+            v-else
+            class="meet__img-placeholder meet__img-placeholder--large"
+            aria-hidden="true"
+          ></div>
         </div>
         <div class="meet__img-small">
-          <img v-if="lifestyleImage" :src="lifestyleImage" alt="Lifestyle shot" loading="lazy" />
-          <div v-else class="meet__img-placeholder meet__img-placeholder--small" aria-hidden="true"></div>
+          <img
+            v-if="lifestyleImage"
+            :src="lifestyleImage"
+            alt="Lifestyle shot"
+            loading="lazy"
+          />
+          <div
+            v-else
+            class="meet__img-placeholder meet__img-placeholder--small"
+            aria-hidden="true"
+          ></div>
         </div>
       </div>
 
@@ -18,7 +36,9 @@
           <span class="meet__eyebrow">{{ eyebrow }}</span>
         </div>
         <h2 class="meet__h2">Meet {{ name }}</h2>
-        <p class="meet__body" v-for="(para, i) in paragraphs" :key="i">{{ para }}</p>
+        <p class="meet__body" v-for="(para, i) in paragraphs" :key="i">
+          {{ para }}
+        </p>
         <BaseButton variant="ghost" to="/about">About Emily</BaseButton>
       </div>
     </div>
@@ -26,16 +46,16 @@
 </template>
 
 <script setup>
-import BaseLimeSquare from '../base/BaseLimeSquare.vue'
-import BaseButton from '../base/BaseButton.vue'
+import BaseLimeSquare from "../base/BaseLimeSquare.vue";
+import BaseButton from "../base/BaseButton.vue";
 
 defineProps({
   name: { type: String, required: true },
-  eyebrow: { type: String, default: 'Your Coach' },
+  eyebrow: { type: String, default: "Your Coach" },
   paragraphs: { type: Array, required: true },
   portraitImage: { type: String, default: null },
   lifestyleImage: { type: String, default: null },
-})
+});
 </script>
 
 <style scoped>

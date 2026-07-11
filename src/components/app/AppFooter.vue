@@ -4,7 +4,11 @@
 
     <!-- Marquee -->
     <div class="footer__marquee-wrap">
-      <BaseMarquee text="Success. Break The Rules." :speed="40" size="clamp(60px, 8vw, 120px)" />
+      <BaseMarquee
+        text="Success. Break The Rules."
+        :speed="40"
+        size="clamp(60px, 8vw, 120px)"
+      />
     </div>
 
     <!-- Filmstrip -->
@@ -30,7 +34,8 @@
             :key="item.path"
             :to="item.path"
             class="footer__link"
-          >{{ item.label }}</router-link>
+            >{{ item.label }}</router-link
+          >
         </nav>
       </div>
 
@@ -42,17 +47,46 @@
             :key="item.path"
             :to="item.path"
             class="footer__link"
-          >{{ item.label }}</router-link>
+            >{{ item.label }}</router-link
+          >
         </nav>
       </div>
 
       <div class="footer__col">
         <p class="footer__col-title">Follow</p>
         <div class="footer__socials">
-          <a :href="site.socials.instagram" class="footer__social" aria-label="Instagram" target="_blank" rel="noopener">IG</a>
-          <a :href="site.socials.spotify" class="footer__social" aria-label="Spotify" target="_blank" rel="noopener">SP</a>
-          <a :href="site.socials.tiktok" class="footer__social" aria-label="TikTok" target="_blank" rel="noopener">TT</a>
-          <a :href="site.socials.pinterest" class="footer__social" aria-label="Pinterest" target="_blank" rel="noopener">PT</a>
+          <a
+            :href="site.socials.instagram"
+            class="footer__social"
+            aria-label="Instagram"
+            target="_blank"
+            rel="noopener"
+            >IG</a
+          >
+          <a
+            :href="site.socials.spotify"
+            class="footer__social"
+            aria-label="Spotify"
+            target="_blank"
+            rel="noopener"
+            >SP</a
+          >
+          <a
+            :href="site.socials.tiktok"
+            class="footer__social"
+            aria-label="TikTok"
+            target="_blank"
+            rel="noopener"
+            >TT</a
+          >
+          <a
+            :href="site.socials.pinterest"
+            class="footer__social"
+            aria-label="Pinterest"
+            target="_blank"
+            rel="noopener"
+            >PT</a
+          >
         </div>
       </div>
     </div>
@@ -60,17 +94,17 @@
     <!-- Bottom bar -->
     <div class="footer__bottom">
       <p class="footer__copy">© {{ year }} Emily. All rights reserved.</p>
-      <p class="footer__credit">Site by Studio</p>
+      <p class="footer__credit">Site by Matthew Oluwabusayo Opoola</p>
     </div>
   </footer>
 </template>
 
 <script setup>
-import BaseMarquee from '../base/BaseMarquee.vue'
-import { site } from '../../config/site.js'
-import { footerNavMain, footerNavBonus } from '../../config/nav.js'
+import BaseMarquee from "../base/BaseMarquee.vue";
+import { site } from "../../config/site.js";
+import { footerNavMain, footerNavBonus } from "../../config/nav.js";
 
-const year = new Date().getFullYear()
+const year = new Date().getFullYear();
 </script>
 
 <style scoped>

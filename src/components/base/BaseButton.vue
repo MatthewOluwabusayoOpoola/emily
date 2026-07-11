@@ -1,27 +1,70 @@
 <template>
-  <component
-    :is="href ? 'a' : 'button'"
-    :href="href"
-    :to="to"
-    :disabled="disabled || loading"
-    :aria-label="ariaLabel"
-    :class="['base-btn', `base-btn--${variant}`, { 'base-btn--disabled': disabled || loading }]"
-    @click="$emit('click', $event)"
+  <RouterLink
+    v-if="props.to"
+    :to="props.to"
+    :aria-label="props.ariaLabel"
+    :class="[
+      'base-btn',
+      `base-btn--${props.variant}`,
+      { 'base-btn--disabled': props.disabled || props.loading },
+    ]"
+    @click="handleClick"
   >
     <span class="base-btn__text"><slot /></span>
-  </component>
+  </RouterLink>
+
+  <a
+    v-else-if="props.href"
+    :href="props.href"
+    :aria-label="props.ariaLabel"
+    :class="[
+      'base-btn',
+      `base-btn--${props.variant}`,
+      { 'base-btn--disabled': props.disabled || props.loading },
+    ]"
+    @click="handleClick"
+  >
+    <span class="base-btn__text"><slot /></span>
+  </a>
+
+  <button
+    v-else
+    type="button"
+    :disabled="props.disabled || props.loading"
+    :aria-label="props.ariaLabel"
+    :class="[
+      'base-btn',
+      `base-btn--${props.variant}`,
+      { 'base-btn--disabled': props.disabled || props.loading },
+    ]"
+    @click="handleClick"
+  >
+    <span class="base-btn__text"><slot /></span>
+  </button>
 </template>
 
 <script setup>
-defineProps({
-  variant: { type: String, default: 'primary' }, // 'primary' | 'ghost' | 'text'
+import { RouterLink } from "vue-router";
+
+const props = defineProps({
+  variant: { type: String, default: "primary" }, // 'primary' | 'ghost' | 'text'
   href: { type: String, default: null },
   to: { type: String, default: null },
   disabled: { type: Boolean, default: false },
   loading: { type: Boolean, default: false },
   ariaLabel: { type: String, default: null },
-})
-defineEmits(['click'])
+});
+
+const emit = defineEmits(["click"]);
+
+function handleClick(event) {
+  if (props.disabled || props.loading) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    return;
+  }
+  emit("click", event);
+}
 </script>
 
 <style scoped>
@@ -38,8 +81,9 @@ defineEmits(['click'])
   cursor: pointer;
   border: none;
   padding: 14px 32px;
-  transition: background var(--motion-duration-base) var(--motion-easing-base),
-              color var(--motion-duration-base) var(--motion-easing-base);
+  transition:
+    background var(--motion-duration-base) var(--motion-easing-base),
+    color var(--motion-duration-base) var(--motion-easing-base);
   position: relative;
   white-space: nowrap;
 }
@@ -71,7 +115,7 @@ defineEmits(['click'])
   position: relative;
 }
 .base-btn--text::after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: -2px;
   left: 0;

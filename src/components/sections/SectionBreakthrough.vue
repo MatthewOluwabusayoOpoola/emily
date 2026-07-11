@@ -1,19 +1,37 @@
 <template>
-  <section class="breakthrough" id="breakthrough" aria-label="Breakthrough statement">
+  <section
+    class="breakthrough"
+    id="breakthrough"
+    aria-label="Breakthrough statement"
+  >
     <div class="breakthrough__inner">
       <div class="breakthrough__text-col">
         <h2 class="breakthrough__headline" ref="headlineRef">
           <span
             v-for="(word, i) in words"
             :key="i"
-            :class="['breakthrough__word', { 'breakthrough__word--italic': word.italic }]"
-          >{{ word.text }} </span>
+            :class="[
+              'breakthrough__word',
+              { 'breakthrough__word--italic': word.italic },
+            ]"
+            >{{ word.text }} {{ " " }}
+          </span>
         </h2>
       </div>
       <div class="breakthrough__image-col" v-reveal="{ delay: 200 }">
         <div class="breakthrough__image-wrap">
-          <img v-if="image" :src="image" :alt="imageAlt" class="breakthrough__image" loading="lazy" />
-          <div v-else class="breakthrough__image-placeholder" aria-hidden="true"></div>
+          <img
+            v-if="image"
+            :src="image"
+            :alt="imageAlt"
+            class="breakthrough__image"
+            loading="lazy"
+          />
+          <div
+            v-else
+            class="breakthrough__image-placeholder"
+            aria-hidden="true"
+          ></div>
         </div>
       </div>
     </div>
@@ -21,53 +39,60 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from 'vue'
-import { gsap } from 'gsap'
+import { ref, computed, onMounted, onUnmounted } from "vue";
+import { gsap } from "gsap";
 
 const props = defineProps({
   headline: { type: String, required: true },
   pivotWord: { type: String, default: null },
   image: { type: String, default: null },
-  imageAlt: { type: String, default: '' },
-})
+  imageAlt: { type: String, default: "" },
+});
 
-const headlineRef = ref(null)
-let observer = null
+const headlineRef = ref(null);
+let observer = null;
 
 const words = computed(() => {
-  return props.headline.split(' ').map((text) => ({
+  return props.headline.split(" ").map((text) => ({
     text,
-    italic: props.pivotWord && text.toLowerCase() === props.pivotWord.toLowerCase(),
-  }))
-})
+    italic:
+      props.pivotWord && text.toLowerCase() === props.pivotWord.toLowerCase(),
+  }));
+});
 
 onMounted(() => {
-  if (!headlineRef.value) return
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const spans = headlineRef.value.querySelectorAll('.breakthrough__word')
+  if (!headlineRef.value) return;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const spans = headlineRef.value.querySelectorAll(".breakthrough__word");
   if (!reduced) {
-    gsap.set(spans, { opacity: 0, y: 16 })
+    gsap.set(spans, { opacity: 0, y: 16 });
   }
 
   observer = new IntersectionObserver(
     (entries) => {
       if (entries[0].isIntersecting) {
         if (!reduced) {
-          gsap.to(spans, { opacity: 1, y: 0, duration: 0.45, stagger: 0.04, ease: 'power2.out' })
+          gsap.to(spans, {
+            opacity: 1,
+            y: 0,
+            duration: 0.45,
+            stagger: 0.04,
+            ease: "power2.out",
+          });
         } else {
-          gsap.to(spans, { opacity: 1, duration: 0.45 })
+          gsap.to(spans, { opacity: 1, duration: 0.45 });
         }
-        observer.disconnect()
+        observer.disconnect();
       }
     },
-    { threshold: 0.2 }
-  )
-  observer.observe(headlineRef.value)
-})
+    { threshold: 0.2 },
+  );
+  observer.observe(headlineRef.value);
+});
 
 onUnmounted(() => {
-  if (observer) observer.disconnect()
-})
+  if (observer) observer.disconnect();
+});
 </script>
 
 <style scoped>

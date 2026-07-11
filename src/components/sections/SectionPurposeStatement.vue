@@ -15,30 +15,34 @@
           v-for="(word, i) in headlineWords"
           :key="i"
           :class="['purpose__word', { 'purpose__word--italic': word.italic }]"
-        >{{ word.text }} </span>
+          >{{ word.text }} {{ " " }}
+        </span>
       </h2>
-      <BaseButton variant="ghost" to="/contact" v-reveal="{ delay: 150 }">Work With Me</BaseButton>
+      <BaseButton variant="ghost" to="/contact" v-reveal="{ delay: 150 }"
+        >Work With Me</BaseButton
+      >
     </div>
   </section>
 </template>
 
 <script setup>
-import { computed } from 'vue'
-import BaseButton from '../base/BaseButton.vue'
+import { computed } from "vue";
+import BaseButton from "../base/BaseButton.vue";
 
 const props = defineProps({
   headline: { type: String, required: true },
   pivotWord: { type: String, default: null },
   bgLeft: { type: String, default: null },
   bgRight: { type: String, default: null },
-})
+});
 
 const headlineWords = computed(() =>
-  props.headline.split(' ').map((text) => ({
+  props.headline.split(" ").map((text) => ({
     text,
-    italic: props.pivotWord && text.toLowerCase() === props.pivotWord.toLowerCase(),
-  }))
-)
+    italic:
+      props.pivotWord && text.toLowerCase() === props.pivotWord.toLowerCase(),
+  })),
+);
 </script>
 
 <style scoped>
@@ -61,8 +65,12 @@ const headlineWords = computed(() =>
   pointer-events: none;
 }
 
-.purpose__bg-image--left { left: 0; }
-.purpose__bg-image--right { right: 0; }
+.purpose__bg-image--left {
+  left: 0;
+}
+.purpose__bg-image--right {
+  right: 0;
+}
 
 .purpose__bg-image img {
   width: 100%;
@@ -104,11 +112,17 @@ const headlineWords = computed(() =>
 }
 
 @media (max-width: 1024px) {
-  .purpose { padding: var(--spacing-section-y) var(--spacing-margin-tablet); }
-  .purpose__bg-image { display: none; }
+  .purpose {
+    padding: var(--spacing-section-y) var(--spacing-margin-tablet);
+  }
+  .purpose__bg-image {
+    display: none;
+  }
 }
 
 @media (max-width: 640px) {
-  .purpose { padding: var(--spacing-section-y-mobile) var(--spacing-margin-mobile); }
+  .purpose {
+    padding: var(--spacing-section-y-mobile) var(--spacing-margin-mobile);
+  }
 }
 </style>

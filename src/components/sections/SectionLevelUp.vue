@@ -9,17 +9,31 @@
           </div>
           <div class="level-up__img-wrap level-up__img-wrap--b">
             <img v-if="imageB" :src="imageB" alt="" loading="lazy" />
-            <div v-else class="level-up__img-placeholder level-up__img-placeholder--b"></div>
+            <div
+              v-else
+              class="level-up__img-placeholder level-up__img-placeholder--b"
+            ></div>
           </div>
         </div>
         <h2 class="level-up__h2">Time To Level Up</h2>
         <p class="level-up__body">{{ body }}</p>
-        <router-link to="/contact" class="level-up__cta">Let's Get Started →</router-link>
+        <router-link to="/contact" class="level-up__cta"
+          >Let's Get Started →</router-link
+        >
       </div>
       <div class="level-up__right" v-reveal="{ delay: 100 }">
         <div class="level-up__feature-img">
-          <img v-if="featureImage" :src="featureImage" :alt="featureImageAlt || ''" loading="lazy" />
-          <div v-else class="level-up__feature-placeholder" aria-hidden="true"></div>
+          <img
+            v-if="featureImage"
+            :src="featureImage"
+            :alt="featureImageAlt || ''"
+            loading="lazy"
+          />
+          <div
+            v-else
+            class="level-up__feature-placeholder"
+            aria-hidden="true"
+          ></div>
         </div>
       </div>
     </div>
@@ -32,8 +46,8 @@ defineProps({
   imageA: { type: String, default: null },
   imageB: { type: String, default: null },
   featureImage: { type: String, default: null },
-  featureImageAlt: { type: String, default: '' },
-})
+  featureImageAlt: { type: String, default: "" },
+});
 </script>
 
 <style scoped>
@@ -114,7 +128,9 @@ defineProps({
   transition: opacity var(--motion-duration-fast) ease;
   display: inline-block;
 }
-.level-up__cta:hover { opacity: 0.75; }
+.level-up__cta:hover {
+  opacity: 0.75;
+}
 
 .level-up__feature-img {
   height: 600px;
@@ -142,7 +158,9 @@ defineProps({
     grid-template-columns: 1fr;
     gap: 48px;
   }
-  .level-up__feature-img { height: 360px; }
+  .level-up__feature-img {
+    height: 360px;
+  }
 }
 
 @media (max-width: 640px) {
